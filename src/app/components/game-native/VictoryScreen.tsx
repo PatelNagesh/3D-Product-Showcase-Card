@@ -7,8 +7,8 @@ import {
   Modal,
   ViewStyle,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Feather } from '@expo/vector-icons';
+import LinearGradient from 'react-native-linear-gradient';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors, Gradients, Shadows } from './colors';
 
 interface VictoryScreenProps {
@@ -44,12 +44,12 @@ export function VictoryScreen({
         {/* Trophy and Title */}
         <View style={styles.titleSection}>
           <LinearGradient
-            colors={Gradients.trophy.colors as unknown as readonly [string, string, ...string[]]}
+            colors={Gradients.trophy.colors}
             start={Gradients.trophy.start}
             end={Gradients.trophy.end}
             style={styles.trophyContainer}
           >
-            <Feather
+            <Icon
               name="award"
               size={48}
               color={ComponentColors.victoryScreen.trophy.icon}
@@ -64,7 +64,7 @@ export function VictoryScreen({
           {/* Stars */}
           <View style={styles.starsContainer}>
             {[...Array(3)].map((_, i) => (
-              <Feather
+              <Icon
                 key={i}
                 name="star"
                 size={48}
@@ -83,7 +83,7 @@ export function VictoryScreen({
         <View style={styles.statsContainer}>
           {/* Moves Used */}
           <View style={styles.statCard}>
-            <Feather
+            <Icon
               name="navigation"
               size={32}
               color={ComponentColors.victoryScreen.statCard.movesIcon}
@@ -94,7 +94,7 @@ export function VictoryScreen({
 
           {/* Light Remaining */}
           <View style={styles.statCard}>
-            <Feather
+            <Icon
               name="sun"
               size={32}
               color={ComponentColors.victoryScreen.statCard.lightIcon}
@@ -109,13 +109,13 @@ export function VictoryScreen({
         {/* Unlock Notification */}
         {unlockMessage && (
           <LinearGradient
-            colors={Gradients.unlockNotification.colors as unknown as readonly [string, string, ...string[]]}
+            colors={Gradients.unlockNotification.colors}
             start={Gradients.unlockNotification.start}
             end={Gradients.unlockNotification.end}
             style={styles.unlockContainer}
           >
             <View style={styles.unlockIconContainer}>
-              <Feather
+              <Icon
                 name="lock"
                 size={20}
                 color={ComponentColors.victoryScreen.unlock.iconColor}
@@ -127,7 +127,7 @@ export function VictoryScreen({
                 <Text style={styles.unlockSubtext}>{unlockSubtext}</Text>
               )}
             </View>
-            <Feather
+            <Icon
               name="chevron-right"
               size={20}
               color={ComponentColors.victoryScreen.unlock.arrow}
@@ -143,7 +143,7 @@ export function VictoryScreen({
             activeOpacity={0.8}
           >
             <Text style={styles.continueButtonText}>CONTINUE</Text>
-            <Feather name="chevron-right" size={20} color={Colors.black} />
+            <Icon name="chevron-right" size={20} color={Colors.black} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -151,7 +151,7 @@ export function VictoryScreen({
             style={styles.replayButton}
             activeOpacity={0.7}
           >
-            <Feather
+            <Icon
               name="rotate-ccw"
               size={16}
               color={ComponentColors.victoryScreen.replayButton.text}

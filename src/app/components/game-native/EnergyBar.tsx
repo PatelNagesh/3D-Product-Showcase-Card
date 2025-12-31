@@ -5,7 +5,7 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors, Shadows, getEnergyBarColors } from './colors';
 
 interface EnergyBarProps {
@@ -43,7 +43,7 @@ export function EnergyBar({
     <View style={[styles.container, style]}>
       <View style={styles.header}>
         <View style={styles.labelContainer}>
-          <Feather name={iconName} size={16} color={colors.label} />
+          <Icon name={iconName} size={16} color={colors.label} />
           <Text style={[styles.label, { color: colors.label }]}>
             {label.toUpperCase()}
           </Text>

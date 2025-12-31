@@ -6,7 +6,7 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors, Shadows } from './colors';
 
 interface GameHUDProps {
@@ -43,7 +43,7 @@ export function GameHUD({
       <View style={styles.rightSection}>
         {/* Moves Counter */}
         <View style={styles.movesContainer}>
-          <Feather
+          <Icon
             name="navigation"
             size={20}
             color={ComponentColors.gameHUD.iconColor}
@@ -62,7 +62,7 @@ export function GameHUD({
           style={styles.pauseButton}
           activeOpacity={0.7}
         >
-          <Feather name="pause" size={24} color={Colors.white} />
+          <Icon name="pause" size={24} color={Colors.white} />
         </TouchableOpacity>
       </View>
     </View>

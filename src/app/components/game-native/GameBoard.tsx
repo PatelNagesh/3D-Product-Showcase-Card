@@ -6,9 +6,8 @@ import {
   StyleSheet,
   ViewStyle,
   Animated,
-  Dimensions,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import LinearGradient from 'react-native-linear-gradient';
 import { Colors, ComponentColors, Gradients } from './colors';
 import { GameBlock, AltarBlock, GoldenBlock } from './GameBlock';
 import { PlayerCharacter } from './PlayerCharacter';
@@ -58,7 +57,7 @@ export function GameBoard({
       
       {/* Gradient Overlay */}
       <LinearGradient
-        colors={Gradients.backgroundDark.colors as unknown as readonly [string, string, ...string[]]}
+        colors={Gradients.backgroundDark.colors}
         start={Gradients.backgroundDark.start}
         end={Gradients.backgroundDark.end}
         style={styles.gradientOverlay}

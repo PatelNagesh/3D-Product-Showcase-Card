@@ -5,7 +5,7 @@ import {
   ViewStyle,
   Animated,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import LinearGradient from 'react-native-linear-gradient';
 import Svg, { Ellipse, Path } from 'react-native-svg';
 import { Colors, ComponentColors, Gradients, Shadows, getPlayerGlowColor } from './colors';
 
@@ -185,24 +185,24 @@ export function PlayerCharacter3D({ style }: PlayerCharacter3DProps) {
     >
       {/* Head */}
       <LinearGradient
-        colors={Gradients.playerBody.colors as unknown as readonly [string, string, ...string[]]}
+        colors={Gradients.playerBody.colors}
         style={styles.player3DHead}
       />
       
       {/* Body */}
       <LinearGradient
-        colors={Gradients.playerBody.colors as unknown as readonly [string, string, ...string[]]}
+        colors={Gradients.playerBody.colors}
         style={styles.player3DBody}
       />
       
       {/* Legs */}
       <View style={styles.player3DLegs}>
         <LinearGradient
-          colors={Gradients.playerLegs.colors as unknown as readonly [string, string, ...string[]]}
+          colors={Gradients.playerLegs.colors}
           style={styles.player3DLeg}
         />
         <LinearGradient
-          colors={Gradients.playerLegs.colors as unknown as readonly [string, string, ...string[]]}
+          colors={Gradients.playerLegs.colors}
           style={styles.player3DLeg}
         />
       </View>

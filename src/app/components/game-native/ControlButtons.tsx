@@ -5,7 +5,7 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors, Shadows } from './colors';
 
 interface ControlButtonsProps {
@@ -32,21 +32,21 @@ export function ControlButtons({
           style={styles.controlButton}
           activeOpacity={0.7}
         >
-          <Feather name="plus" size={24} color={ComponentColors.controlButtons.iconColor} />
+          <Icon name="plus" size={24} color={ComponentColors.controlButtons.iconColor} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={onZoomOut}
           style={styles.controlButton}
           activeOpacity={0.7}
         >
-          <Feather name="minus" size={24} color={ComponentColors.controlButtons.iconColor} />
+          <Icon name="minus" size={24} color={ComponentColors.controlButtons.iconColor} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={onCenter}
           style={styles.controlButton}
           activeOpacity={0.7}
         >
-          <Feather name="target" size={24} color={ComponentColors.controlButtons.iconColor} />
+          <Icon name="target" size={24} color={ComponentColors.controlButtons.iconColor} />
         </TouchableOpacity>
       </View>
 
@@ -56,7 +56,7 @@ export function ControlButtons({
         style={styles.actionButton}
         activeOpacity={0.8}
       >
-        <Feather name="hand" size={32} color={Colors.white} />
+        <Icon name="hand" size={32} color={Colors.white} />
       </TouchableOpacity>
     </View>
   );
@@ -90,7 +90,7 @@ export function LightControls({
         style={styles.powerButton}
         activeOpacity={0.7}
       >
-        <Feather
+        <Icon
           name="star"
           size={40}
           color={ComponentColors.lightControls.powerIcon}

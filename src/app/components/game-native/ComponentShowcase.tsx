@@ -8,7 +8,7 @@ import {
   SafeAreaView,
   StatusBar,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import LinearGradient from 'react-native-linear-gradient';
 import { Colors, Gradients } from './colors';
 import { GameHUD } from './GameHUD';
 import { ObjectivePanel } from './ObjectivePanel';
@@ -30,7 +30,7 @@ export function ComponentShowcase() {
 
   return (
     <LinearGradient
-      colors={[Colors.slate[950], Colors.black] as readonly [string, string, ...string[]]}
+      colors={[Colors.slate[950], Colors.black]}
       style={styles.container}
     >
       <StatusBar barStyle="light-content" />
@@ -41,7 +41,7 @@ export function ComponentShowcase() {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.title}>Game UI Components Library</Text>
-          <Text style={styles.subtitle}>React Native Edition</Text>
+          <Text style={styles.subtitle}>React Native CLI Edition</Text>
 
           {/* Section: Game HUD */}
           <View style={styles.section}>

@@ -7,7 +7,7 @@ import {
   SafeAreaView,
   StatusBar,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import LinearGradient from 'react-native-linear-gradient';
 import { Colors, Gradients } from './colors';
 import { GameHUD } from './GameHUD';
 import { ObjectivePanel } from './ObjectivePanel';
@@ -104,7 +104,7 @@ export function GameContainer() {
 
   return (
     <LinearGradient
-      colors={Gradients.backgroundVertical.colors as unknown as readonly [string, string, ...string[]]}
+      colors={Gradients.backgroundVertical.colors}
       start={Gradients.backgroundVertical.start}
       end={Gradients.backgroundVertical.end}
       style={styles.container}

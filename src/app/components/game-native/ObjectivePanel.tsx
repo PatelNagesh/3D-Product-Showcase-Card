@@ -5,7 +5,7 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors } from './colors';
 
 interface ObjectivePanelProps {
@@ -25,7 +25,7 @@ export function ObjectivePanel({
     <View style={[styles.container, style]}>
       <View style={styles.content}>
         <View style={styles.iconContainer}>
-          <Feather
+          <Icon
             name="target"
             size={16}
             color={ComponentColors.objectivePanel.iconColor}

@@ -1,6 +1,6 @@
-# React Native Game UI Components - Requirements
+# React Native CLI - Game UI Components Requirements
 
-This document lists all the required packages and installation instructions for the Game UI Components library.
+This document lists all the required packages and installation instructions for the Game UI Components library using **React Native CLI** (no Expo).
 
 ---
 
@@ -10,90 +10,107 @@ This document lists all the required packages and installation instructions for 
 |---------|---------|---------|
 | `react-native` | >= 0.70.0 | Core React Native framework |
 | `react` | >= 18.0.0 | React library |
-| `expo-linear-gradient` | >= 12.0.0 | Linear gradient backgrounds (Expo) |
-| `@expo/vector-icons` | >= 14.0.0 | Icon library (Feather icons) |
+| `react-native-linear-gradient` | >= 2.8.0 | Linear gradient backgrounds |
+| `react-native-vector-icons` | >= 10.0.0 | Icon library (Feather icons) |
 | `react-native-svg` | >= 13.0.0 | SVG support for player characters |
-| `react-native-reanimated` | >= 3.0.0 | Advanced animations (optional) |
 
 ---
 
 ## Installation
 
-### For Expo Projects (Recommended)
+### Step 1: Install Packages
 
 ```bash
-# Install all required packages
-npx expo install expo-linear-gradient @expo/vector-icons react-native-svg
+# Using npm
+npm install react-native-linear-gradient react-native-vector-icons react-native-svg
 
-# Optional: For advanced animations
-npx expo install react-native-reanimated
+# Using yarn
+yarn add react-native-linear-gradient react-native-vector-icons react-native-svg
 ```
 
-### For Bare React Native Projects
-
-```bash
-# Install gradient package
-npm install react-native-linear-gradient
-# or
-yarn add react-native-linear-gradient
-
-# Install vector icons
-npm install react-native-vector-icons
-# or
-yarn add react-native-vector-icons
-
-# Install SVG support
-npm install react-native-svg
-# or
-yarn add react-native-svg
-
-# Optional: For advanced animations
-npm install react-native-reanimated
-# or
-yarn add react-native-reanimated
-```
-
-#### iOS Additional Setup (Bare React Native)
+### Step 2: iOS Setup (CocoaPods)
 
 ```bash
 cd ios && pod install && cd ..
 ```
 
-#### Android Additional Setup (Bare React Native)
+### Step 3: Android Setup
 
-For `react-native-vector-icons`, add to `android/app/build.gradle`:
+#### For react-native-vector-icons
+
+Add the following line to `android/app/build.gradle`:
 
 ```gradle
 apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
+```
+
+Or manually copy fonts to `android/app/src/main/assets/fonts/`:
+
+```bash
+# Create fonts directory if it doesn't exist
+mkdir -p android/app/src/main/assets/fonts
+
+# Copy Feather icons font
+cp node_modules/react-native-vector-icons/Fonts/Feather.ttf android/app/src/main/assets/fonts/
+```
+
+#### For react-native-svg
+
+No additional Android setup required for RN 0.60+.
+
+#### For react-native-linear-gradient
+
+No additional Android setup required for RN 0.60+.
+
+### Step 4: Rebuild the App
+
+```bash
+# iOS
+npx react-native run-ios
+
+# Android
+npx react-native run-android
+```
+
+---
+
+## Complete Installation Script
+
+Run this script to install all dependencies at once:
+
+```bash
+#!/bin/bash
+
+# Install packages
+npm install react-native-linear-gradient react-native-vector-icons react-native-svg
+
+# iOS pod install
+cd ios && pod install && cd ..
+
+# Android fonts setup
+mkdir -p android/app/src/main/assets/fonts
+cp node_modules/react-native-vector-icons/Fonts/Feather.ttf android/app/src/main/assets/fonts/
+
+echo "Installation complete! Run 'npx react-native run-ios' or 'npx react-native run-android' to test."
 ```
 
 ---
 
 ## Package Details
 
-### 1. expo-linear-gradient / react-native-linear-gradient
+### 1. react-native-linear-gradient
 
-Used for gradient backgrounds in components like:
+**GitHub:** https://github.com/react-native-linear-gradient/react-native-linear-gradient
+
+Used for gradient backgrounds in components:
 - `VictoryScreen` - Trophy gradient, unlock notification
 - `GameContainer` - Background gradient
 - `GameBlock` - Isometric block faces
 - `PlayerCharacter` - 3D player body gradients
+- `GameBoard` - Overlay gradients
 
-**Expo Usage:**
-```tsx
-import { LinearGradient } from 'expo-linear-gradient';
+**Usage Example:**
 
-<LinearGradient
-  colors={['#0F172A', '#000000']}
-  start={{ x: 0, y: 0 }}
-  end={{ x: 0, y: 1 }}
-  style={styles.container}
->
-  {/* content */}
-</LinearGradient>
-```
-
-**Bare React Native Usage:**
 ```tsx
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -109,31 +126,21 @@ import LinearGradient from 'react-native-linear-gradient';
 
 ---
 
-### 2. @expo/vector-icons / react-native-vector-icons
+### 2. react-native-vector-icons
 
-Used for icons throughout all components:
-- `GameHUD` - Pause icon, navigation icon
-- `ObjectivePanel` - Target icon
-- `EnergyBar` - Zap/Sun icons
-- `ControlButtons` - Plus, Minus, Target, Hand, Star icons
-- `VictoryScreen` - Award, Star, Lock, ChevronRight, RotateCcw icons
-- `GameBlock` - Eye icon for interactive blocks
+**GitHub:** https://github.com/oblador/react-native-vector-icons
 
-**Expo Usage:**
+Used for icons throughout all components. We use the **Feather** icon set.
+
+**Usage Example:**
+
 ```tsx
-import { Feather } from '@expo/vector-icons';
+import Icon from 'react-native-vector-icons/Feather';
 
-<Feather name="pause" size={24} color="#FFFFFF" />
+<Icon name="pause" size={24} color="#FFFFFF" />
 ```
 
-**Bare React Native Usage:**
-```tsx
-import Feather from 'react-native-vector-icons/Feather';
-
-<Feather name="pause" size={24} color="#FFFFFF" />
-```
-
-#### Available Icon Names Used:
+#### Icon Names Used in Components:
 
 | Icon Name | Component | Purpose |
 |-----------|-----------|---------|
@@ -156,10 +163,12 @@ import Feather from 'react-native-vector-icons/Feather';
 
 ### 3. react-native-svg
 
-Used for SVG-based player character rendering:
-- `PlayerCharacter` - SVG silhouette with head, body, arms
+**GitHub:** https://github.com/software-mansion/react-native-svg
 
-**Usage:**
+Used for SVG-based player character rendering.
+
+**Usage Example:**
+
 ```tsx
 import Svg, { Ellipse, Path } from 'react-native-svg';
 
@@ -171,137 +180,15 @@ import Svg, { Ellipse, Path } from 'react-native-svg';
 
 ---
 
-### 4. react-native-reanimated (Optional)
+## TypeScript Configuration
 
-For more advanced/performant animations. The current implementation uses React Native's built-in `Animated` API, but you can upgrade to Reanimated for better performance.
-
-**Usage:**
-```tsx
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
-
-const scale = useSharedValue(1);
-
-const animatedStyle = useAnimatedStyle(() => ({
-  transform: [{ scale: scale.value }],
-}));
-
-useEffect(() => {
-  scale.value = withRepeat(
-    withTiming(1.1, { duration: 1000 }),
-    -1,
-    true
-  );
-}, []);
-```
-
----
-
-## Modifying for Bare React Native
-
-If you're using bare React Native instead of Expo, you'll need to update the imports in the component files:
-
-### LinearGradient Import Change
-
-**From (Expo):**
-```tsx
-import { LinearGradient } from 'expo-linear-gradient';
-```
-
-**To (Bare RN):**
-```tsx
-import LinearGradient from 'react-native-linear-gradient';
-```
-
-### Vector Icons Import Change
-
-**From (Expo):**
-```tsx
-import { Feather } from '@expo/vector-icons';
-```
-
-**To (Bare RN):**
-```tsx
-import Feather from 'react-native-vector-icons/Feather';
-```
-
----
-
-## Quick Start
-
-### 1. Install Dependencies
+If using TypeScript, install type definitions:
 
 ```bash
-# Expo
-npx expo install expo-linear-gradient @expo/vector-icons react-native-svg
-
-# Bare React Native
-npm install react-native-linear-gradient react-native-vector-icons react-native-svg
-cd ios && pod install && cd ..
+npm install --save-dev @types/react-native-vector-icons
 ```
 
-### 2. Copy Components
-
-Copy the entire `game-native` folder to your project's components directory.
-
-### 3. Import and Use
-
-```tsx
-import React from 'react';
-import { View } from 'react-native';
-import {
-  GameContainer,
-  GameHUD,
-  EnergyBar,
-  VictoryScreen,
-  Colors,
-} from './components/game-native';
-
-export default function App() {
-  return <GameContainer />;
-}
-```
-
----
-
-## Troubleshooting
-
-### Issue: Icons not showing
-
-**Solution:** Make sure you've linked the vector icons properly:
-
-```bash
-# Expo - should work automatically
-npx expo install @expo/vector-icons
-
-# Bare RN - may need manual linking
-npx react-native link react-native-vector-icons
-```
-
-### Issue: Gradients not rendering
-
-**Solution:** Ensure native modules are properly installed:
-
-```bash
-# iOS
-cd ios && pod install && cd ..
-
-# Android - rebuild the app
-npx react-native run-android
-```
-
-### Issue: SVG not rendering
-
-**Solution:** Rebuild native dependencies:
-
-```bash
-# Clear cache and rebuild
-npx react-native start --reset-cache
-```
+The other packages include their own TypeScript definitions.
 
 ---
 
@@ -326,23 +213,159 @@ game-native/
 
 ---
 
-## Version Compatibility
+## Quick Start Usage
 
-| React Native | Expo SDK | Supported |
-|--------------|----------|-----------|
-| 0.70+ | 47+ | ✅ |
-| 0.71+ | 48+ | ✅ |
-| 0.72+ | 49+ | ✅ |
-| 0.73+ | 50+ | ✅ |
-| 0.74+ | 51+ | ✅ |
+### 1. Copy the Components
+
+Copy the entire `game-native` folder to your React Native project's components directory.
+
+### 2. Import and Use
+
+```tsx
+import React from 'react';
+import { GameContainer } from './components/game-native';
+
+// Or import individual components
+import {
+  GameHUD,
+  ObjectivePanel,
+  EnergyBar,
+  ControlButtons,
+  VictoryScreen,
+  Colors,
+  Gradients,
+} from './components/game-native';
+
+export default function App() {
+  return <GameContainer />;
+}
+```
+
+### 3. Using Colors
+
+All colors are centralized in `colors.ts`:
+
+```tsx
+import { Colors, Gradients, Shadows } from './components/game-native';
+
+// Use colors directly
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.slate[900],
+  },
+  text: {
+    color: Colors.cyan[400],
+  },
+});
+
+// Use gradients
+<LinearGradient
+  colors={Gradients.backgroundVertical.colors}
+  start={Gradients.backgroundVertical.start}
+  end={Gradients.backgroundVertical.end}
+/>
+```
 
 ---
 
-## Support
+## Troubleshooting
 
-For issues or questions about these components, refer to:
+### Icons not showing
 
-- [Expo Documentation](https://docs.expo.dev/)
+1. Make sure fonts are properly linked:
+
+```bash
+# Check if Feather.ttf exists
+ls android/app/src/main/assets/fonts/
+```
+
+2. For iOS, ensure pods are installed:
+
+```bash
+cd ios && pod install && cd ..
+```
+
+3. Rebuild the app completely:
+
+```bash
+# Clean build
+cd android && ./gradlew clean && cd ..
+npx react-native run-android
+
+# iOS
+cd ios && xcodebuild clean && cd ..
+npx react-native run-ios
+```
+
+### Gradients not rendering
+
+1. Ensure the package is properly linked (auto-linked in RN 0.60+)
+2. Rebuild native code after installing
+
+### SVG not rendering
+
+1. Verify react-native-svg is installed:
+
+```bash
+npm list react-native-svg
+```
+
+2. For iOS, check pods:
+
+```bash
+cd ios && pod install && cd ..
+```
+
+### Metro bundler cache issues
+
+```bash
+# Clear metro cache
+npx react-native start --reset-cache
+
+# Clean and rebuild
+rm -rf node_modules
+npm install
+cd ios && pod install && cd ..
+```
+
+---
+
+## Version Compatibility
+
+| React Native | Supported |
+|--------------|-----------|
+| 0.70.x | ✅ |
+| 0.71.x | ✅ |
+| 0.72.x | ✅ |
+| 0.73.x | ✅ |
+| 0.74.x | ✅ |
+| 0.75.x | ✅ |
+
+---
+
+## Optional: Advanced Animations with Reanimated
+
+For better animation performance, you can optionally add `react-native-reanimated`:
+
+```bash
+npm install react-native-reanimated
+```
+
+Add to `babel.config.js`:
+
+```js
+module.exports = {
+  presets: ['module:metro-react-native-babel-preset'],
+  plugins: ['react-native-reanimated/plugin'],
+};
+```
+
+---
+
+## Support & Resources
+
 - [React Native Documentation](https://reactnative.dev/docs/getting-started)
-- [React Native SVG](https://github.com/software-mansion/react-native-svg)
-- [React Native Linear Gradient](https://github.com/react-native-linear-gradient/react-native-linear-gradient)
+- [react-native-linear-gradient](https://github.com/react-native-linear-gradient/react-native-linear-gradient)
+- [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons)
+- [react-native-svg](https://github.com/software-mansion/react-native-svg)
+- [Feather Icons](https://feathericons.com/) - Icon reference

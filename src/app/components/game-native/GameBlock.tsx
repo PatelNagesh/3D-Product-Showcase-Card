@@ -7,8 +7,8 @@ import {
   ViewStyle,
   Animated,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Feather } from '@expo/vector-icons';
+import LinearGradient from 'react-native-linear-gradient';
+import Icon from 'react-native-vector-icons/Feather';
 import { Colors, ComponentColors, Gradients, getBlockGradient } from './colors';
 
 interface GameBlockProps {
@@ -89,7 +89,7 @@ export function GameBlock({
       <View style={styles.blockContainer}>
         {/* Top Face */}
         <LinearGradient
-          colors={topGradient.colors as unknown as readonly [string, string, ...string[]]}
+          colors={topGradient.colors}
           start={topGradient.start}
           end={topGradient.end}
           style={[styles.topFace, { borderColor: variantColors.accent }]}
@@ -106,7 +106,7 @@ export function GameBlock({
 
         {/* Left Face */}
         <LinearGradient
-          colors={sideGradient.colors as unknown as readonly [string, string, ...string[]]}
+          colors={sideGradient.colors}
           start={sideGradient.start}
           end={sideGradient.end}
           style={[
@@ -117,7 +117,7 @@ export function GameBlock({
 
         {/* Right Face */}
         <LinearGradient
-          colors={sideGradient.colors as unknown as readonly [string, string, ...string[]]}
+          colors={sideGradient.colors}
           start={sideGradient.start}
           end={sideGradient.end}
           style={[
@@ -136,7 +136,7 @@ export function GameBlock({
           ]}
         >
           <View style={styles.interactiveTooltip}>
-            <Feather name="eye" size={12} color={Colors.cyan[400]} />
+            <Icon name="eye" size={12} color={Colors.cyan[400]} />
             <Text style={styles.interactiveText}>Inspect</Text>
           </View>
         </Animated.View>
@@ -204,13 +204,13 @@ export function AltarBlock({ isLit = false, style }: AltarBlockProps) {
           ]}
         >
           <LinearGradient
-            colors={Gradients.flameOuter.colors as unknown as readonly [string, string, ...string[]]}
+            colors={Gradients.flameOuter.colors}
             start={Gradients.flameOuter.start}
             end={Gradients.flameOuter.end}
             style={styles.flameOuter}
           />
           <LinearGradient
-            colors={Gradients.flameInner.colors as unknown as readonly [string, string, ...string[]]}
+            colors={Gradients.flameInner.colors}
             start={Gradients.flameInner.start}
             end={Gradients.flameInner.end}
             style={styles.flameInner}
@@ -307,7 +307,7 @@ export function GoldenBlock({ icon = 'diamond', style }: GoldenBlockProps) {
       ]}
     >
       <LinearGradient
-        colors={Gradients.golden.colors as unknown as readonly [string, string, ...string[]]}
+        colors={Gradients.golden.colors}
         start={Gradients.golden.start}
         end={Gradients.golden.end}
         style={styles.goldenDiamond}
